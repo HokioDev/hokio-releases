@@ -40,7 +40,7 @@ if [ -n "$existing" ] && [ "$existing" != "$destination" ]; then
     fail "Another hokio command exists at $existing. Nothing was changed; resolve the command conflict first."
 fi
 
-release='https://github.com/HokioDev/hokio-releases/releases/download/native-v0.2.0-alpha.13'
+release='https://github.com/HokioDev/hokio-releases/releases/download/native-v0.2.0-alpha.16'
 temporary=$(mktemp -d)
 staging=''
 cleanup() {
@@ -66,7 +66,7 @@ case "$digest" in *[!0-9a-fA-F]*) fail 'Invalid release checksum.' ;; esac
 printf '%s  hokio-native\n' "$digest" | sha256sum -c -
 chmod 755 hokio-native
 version=$(./hokio-native --home "$temporary/probe" --version) || fail 'The portable Linux binary could not run on this device. Nothing was installed. Check its architecture and system execution policy.'
-[ "$version" = 'hokio 0.2.0-alpha.13' ] || fail 'Unexpected native release version. Nothing was installed.'
+[ "$version" = 'hokio 0.2.0-alpha.16' ] || fail 'Unexpected native release version. Nothing was installed.'
 mkdir -p "$HOME/.local/bin"
 staging=$(mktemp "$HOME/.local/bin/.hokio-native.XXXXXX")
 cat hokio-native > "$staging"
